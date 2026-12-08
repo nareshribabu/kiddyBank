@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { anonymousClient, signUpParent, withAdminDb, type Parent } from './helpers.ts'
+import { anonymousClient, deleteParents, signUpParent, withAdminDb, type Parent } from './helpers.ts'
 
 const tables = ['families', 'parents', 'kid_profiles'] as const
 
@@ -33,11 +33,7 @@ beforeAll(async () => {
 })
 
 afterAll(async () => {
-  await withAdminDb(async (db) => {
-    const familyIds = [parentA.familyId, parentB.familyId]
-    await db.query('delete from auth.users where id = any($1)', [[parentA.userId, parentB.userId]])
-    await db.query('delete from public.families where id = any($1)', [familyIds])
-  })
+  await deleteParents([parentA, parentB])
 })
 
 describe('row-level security is enabled', () => {
@@ -193,12 +189,12 @@ describe('an anonymous visitor gets nothing', () => {
     expect(data).toBeNull()
   })
 
-  it('cannot create a family', async () => {
+  it('cannot create a family, refused with permission denied', async () => {
     const { error } = await anonymousClient().rpc('create_family', {
       family_name: 'Ghost',
       parent_name: 'Ghost',
     })
-    expect(error).not.toBeNull()
+    expect(error?.code).toBe('42501')
   })
 })
 

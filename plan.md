@@ -13,7 +13,7 @@ Status: plan approved, Jira set up (project KBP). Milestone 0 wireframe in progr
 - Login:
   - Parent signs up with email and password.
   - Shared device: kid taps avatar and enters PIN; parent view also needs a parent PIN.
-  - Switching on a shared device: the avatar chip (avatar, name, down arrow) opens a profile menu listing the current kid (checked), the other kids, and "Parent view" with a lock, like Netflix and Disney+. Choosing a person opens the PIN pad for them. The full-page profile picker is only the sign-in screen on a shared device. Forgot parent PIN: re-enter the account password.
+  - Switching on a shared device: the avatar chip (avatar, name, down arrow) opens a profile menu listing the current kid (checked), the other kids, and "Parent view" with a lock, like Netflix and Disney+. Choosing a person opens the PIN pad for them. The full-page profile picker is only the sign-in screen on a shared device. Forgot parent PIN: re-enter the account password (deferred past the MVP; see Future iterations). Changing a PIN requires the current PIN, so a kid on a shared device cannot reset it.
   - Parent view auto-locks back to the profile picker after about 5 minutes idle. After 5 wrong PIN tries the pad pauses for 1 minute (no scary messages).
   - Kid's own device: parent generates a one-time code (about 10 min, single use) or QR; the kid device stays signed in as that kid in kid view only, with no profile picker or Parent tile. Parent can revoke linked devices.
   - PIN is a lock, never a password. Kid sessions are issued by an edge function and limited by row-level security to that kid's data.
@@ -51,7 +51,7 @@ Extras in MVP: conversation prompt cards for parents ("Maya borrowed 20 bucks, a
 12. Hardening: keep-alive ping, export script, accessibility pass, final deploy.
 
 ## Future iterations
-Weekly loan due day: kids must make a loan payment by a set day each week; loan history table for each active loan (week by week: interest charged, payments, principal left) so kids see how a loan works; recurring allowance and chore tracker; goal completion bonuses; streaks, badges, levels; needs vs wants quizzes and small games; spend/save/give split with a charity jar; kid credit score tied to repayments; compound interest visualizer; multiple guardians and relative gifts; notifications; optional real-dollar equivalent; passkeys or kid email; family code login; the separate mobile app (Expo or similar) on the same Supabase backend.
+Signup and login hardening (decided at M2): MVP signup is instant with no email check and the 4-digit parent PIN has no reset. Later: email confirmation on signup, and forgot-PIN reset by re-entering the account password. Weekly loan due day: kids must make a loan payment by a set day each week; loan history table for each active loan (week by week: interest charged, payments, principal left) so kids see how a loan works; recurring allowance and chore tracker; goal completion bonuses; streaks, badges, levels; needs vs wants quizzes and small games; spend/save/give split with a charity jar; kid credit score tied to repayments; compound interest visualizer; multiple guardians and relative gifts; notifications; optional real-dollar equivalent; passkeys or kid email; family code login; the separate mobile app (Expo or similar) on the same Supabase backend.
 
 ## Testing
 Vitest for ledger and interest logic. Manual walkthrough of each milestone's verify step. Test row-level security explicitly with a second family account.
