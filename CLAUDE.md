@@ -62,6 +62,8 @@ To resume: read `plan.md` and the M2 stories in Jira (epic KBP-8), then continue
 - Test: `npm run test` (Vitest, runs once)
 - Lint: `npm run lint` (oxlint)
 - Typecheck: `npm run typecheck` (`tsc -b`; plain `tsc --noEmit` checks nothing because the root tsconfig only holds references)
+- Local database (needs Docker Desktop running): `npx supabase start -x studio,imgproxy,vector,logflare,supavisor,mailpit,edge-runtime`; wait until the containers are up, then `npm run test:rls` (two-family row-level security suite in `supabase/tests/`, kept out of `npm run test`). `npx supabase db reset` reapplies migrations; `npx supabase stop` shuts it down.
+- Migrations live in `supabase/migrations/`. Each migration revokes default privileges on its new tables from `anon` and `authenticated` first, then grants only what is needed (local defaults are broader than the hosted project's, and the tests pin the exact grants).
 
 ## Domain rules
 - Kiddy bucks are purely virtual and stored as integers. Balance is derived from the ledger, never stored directly.
