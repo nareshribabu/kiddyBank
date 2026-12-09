@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
-import App from '../App'
+import Showcase from '../Showcase'
 
 it('renders the showcase title', () => {
-  render(<App />)
+  render(<Showcase />)
   expect(screen.getByRole('heading', { name: 'Kiddy Bank design system' })).toBeInTheDocument()
 })
